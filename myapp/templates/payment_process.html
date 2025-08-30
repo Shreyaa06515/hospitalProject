@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form class="text-center border border-light p-5" action="/success" method="POST">
+    {% csrf_token %}
+
+    <!-- RAZORPAY INTEGRATION HERE -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"
+            data-key="rzp_test_PvM4GxK9MYlCUc"
+            data-amount="{{payment.amount}}"
+            data-currency="INR"
+            data-order_id="{{payment.id}}"
+            data-buttontext="Pay with Razorpay"
+            data-name="HEALTHY LITTLE ONES"
+            data-description="Complete Ad Solution"
+            data-image="https://oibp1.000webhostapp.com/logo.PNG"
+            data-prefill.name="{{request.user.first_name}}"
+            data-prefill.email="{{request.user.email}}"
+            data-theme.color="#F37254"></script>
+</form>
+</body>
+</html>
